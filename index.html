@@ -76,9 +76,42 @@
   button.chapter.active .num{background:var(--accent);color:#fff}
   button.chapter.done .state{color:var(--blue);font-weight:700}
   footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .gate{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#efeafd 0%,var(--bg) 60%);padding:20px;
+  }
+  .gate-card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:34px 28px;max-width:380px;width:100%;text-align:center;
+    box-shadow:0 12px 32px rgba(76,60,160,.12);
+  }
+  .gate-card h2{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:8px}
+  .gate-card p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .gate-card input{
+    width:100%;font:inherit;font-size:16px;text-align:center;
+    padding:13px;border:1.5px solid var(--border);border-radius:12px;outline:none;
+  }
+  .gate-card input:focus{border-color:var(--accent)}
+  .gate-card button{
+    width:100%;margin-top:12px;font:inherit;font-size:16px;font-weight:700;
+    padding:13px;border:none;border-radius:12px;cursor:pointer;
+    background:var(--accent);color:#fff;
+  }
+  .gate-err{color:#d6455b;font-size:13.5px;min-height:20px;margin-top:10px}
+  body.locked .wrap{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="eyebrow">보험 상담 영상</span>
+    <h2>내 보험, 제대로<br>준비되어 있을까요?</h2>
+    <p>상담 고객님께만 안내드리는 영상입니다.<br>전달받으신 비밀번호를 입력해 주세요.</p>
+    <input type="password" id="gateInput" placeholder="비밀번호" autocomplete="off">
+    <button type="button" id="gateBtn">영상 보기</button>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <span class="eyebrow">보험 상담 영상</span>
@@ -183,8 +216,49 @@
     }
   });
 
-  // 첫 파트는 자동재생 없이 준비만 해 둔다 (모바일 정책 + 데이터 절약)
-  playPart(0, false);
+  // 비밀번호 게이트: 링크만 전달받아서는 볼 수 없게 한다 (겉보기 수준의 보호)
+  var PASS_HASH = "00588cf24a4ae76dbc48fabb2cd3cf3bbad2164293af004867211d78010178ff";
+  var gate = document.getElementById("gate");
+  var gateInput = document.getElementById("gateInput");
+  var gateBtn = document.getElementById("gateBtn");
+  var gateErr = document.getElementById("gateErr");
+
+  function unlock() {
+    gate.style.display = "none";
+    document.body.classList.remove("locked");
+    // 첫 파트는 자동재생 없이 준비만 해 둔다 (모바일 정책 + 데이터 절약)
+    playPart(0, false);
+  }
+
+  function sha256(text) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+
+  function tryUnlock() {
+    sha256(gateInput.value.trim()).then(function (hash) {
+      if (hash === PASS_HASH) {
+        try { sessionStorage.setItem("guideUnlocked", "1"); } catch (e) {}
+        unlock();
+      } else {
+        gateErr.textContent = "비밀번호가 맞지 않아요. 다시 확인해 주세요.";
+        gateInput.value = "";
+        gateInput.focus();
+      }
+    });
+  }
+
+  gateBtn.addEventListener("click", tryUnlock);
+  gateInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { tryUnlock(); }
+  });
+
+  var already = false;
+  try { already = sessionStorage.getItem("guideUnlocked") === "1"; } catch (e) {}
+  if (already) { unlock(); } else { gateInput.focus(); }
 </script>
 </body>
 </html>
