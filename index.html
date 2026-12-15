@@ -1,618 +1,190 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>보험 상담 영상 보기</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내 보험, 제대로 준비되어 있을까요?</title>
+<meta name="description" content="보험 가입 경로부터 올바른 보장의 기준까지, 파트별로 살펴보는 상담 영상입니다.">
 <style>
-  :root {
-    --bg: #f4f5fb;
-    --bg-grad: radial-gradient(circle at 50% 0%, #eef0ff 0%, #f4f5fb 52%);
-    --card: #ffffff;
-    --card-soft: #f5f6fc;
-    --card-active: #ebeafd;
-    --text: #16182c;
-    --text-sub: #5c607a;
-    --text-muted: #8b8fa8;
-    --accent: #4c49c9;
-    --accent-soft: #ecedff;
-    --accent-border: #cfd2ff;
-    --border: rgba(28, 34, 78, 0.08);
-    --shadow: 0 10px 30px rgba(24, 28, 70, 0.06);
+  :root{
+    --bg:#f4f1fb;
+    --card:#ffffff;
+    --ink:#232038;
+    --muted:#6b6785;
+    --accent:#6c5ce7;
+    --accent-soft:#ece8fd;
+    --blue:#3d7bd9;
+    --border:#e3def5;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f111a;
-      --bg-grad: radial-gradient(circle at 50% 0%, #1a1c30 0%, #0f111a 55%);
-      --card: #181a26;
-      --card-soft: #212436;
-      --card-active: #2a2d4c;
-      --text: #f0f2ff;
-      --text-sub: #b0b4ce;
-      --text-muted: #787d99;
-      --accent: #8280ff;
-      --accent-soft: rgba(130, 128, 255, 0.16);
-      --accent-border: rgba(130, 128, 255, 0.45);
-      --border: rgba(255, 255, 255, 0.08);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    background:linear-gradient(180deg,#efeafd 0%,var(--bg) 220px);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
   }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
+  .wrap{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+  header{text-align:center;margin-bottom:22px}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;
   }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    background-image: var(--bg-grad);
-    color: var(--text);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  h1{font-size:clamp(24px,5.4vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .sub{margin-top:10px;color:var(--muted);font-size:clamp(14px,3.6vw,16px)}
+  .player-card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:14px;box-shadow:0 12px 32px rgba(76,60,160,.10);
   }
-
-  @media print {
-    html, body {
-      display: none !important;
-    }
+  .now{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:2px 4px 12px;font-size:15px;
   }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  .now .badge{
+    font-size:12px;font-weight:800;color:#fff;background:var(--accent);
+    padding:3px 10px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;
   }
-
-  .hero {
-    text-align: center;
-    padding: 10px 8px 20px;
+  .now .title{font-weight:700}
+  .now .count{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+  video{
+    display:block;width:100%;aspect-ratio:16/9;background:#14121f;
+    border-radius:12px;outline:none;
   }
-
-  .badge {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
+  .hint{padding:12px 4px 2px;color:var(--muted);font-size:13.5px;text-align:center}
+  .chapters{margin-top:26px}
+  .chapters h2{font-size:18px;font-weight:800;margin-bottom:4px}
+  .chapters p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  button.chapter{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+    padding:13px 15px;cursor:pointer;font:inherit;color:var(--ink);
+    transition:border-color .15s,background .15s,transform .1s;
+    -webkit-tap-highlight-color:transparent;
   }
-
-  .hero h1 {
-    margin: 0 0 10px;
-    font-size: clamp(24px, 5.4vw, 32px);
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: -0.025em;
+  button.chapter:active{transform:scale(.99)}
+  button.chapter .num{
+    flex:0 0 auto;width:52px;text-align:center;font-size:12px;font-weight:800;
+    color:var(--accent);background:var(--accent-soft);
+    padding:5px 0;border-radius:8px;letter-spacing:.03em;
   }
-
-  .hero h1 .hl {
-    color: var(--accent);
-  }
-
-  .hero p {
-    margin: 0 auto 8px;
-    max-width: 440px;
-    font-size: 15px;
-    color: var(--text-sub);
-    word-break: keep-all;
-  }
-
-  .hero .duration {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    align-items: start;
-  }
-
-  @media (min-width: 880px) {
-    .wrap {
-      padding: 28px 24px calc(44px + env(safe-area-inset-bottom));
-    }
-    .grid {
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-    .player-col {
-      position: sticky;
-      top: 20px;
-    }
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-  }
-
-  .player-card {
-    overflow: hidden;
-    padding: 10px;
-  }
-
-  .video-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #0b0d17;
-  }
-
-  video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-    background: #0b0d17;
-  }
-
-  /* 전체화면: 컨테이너 기준으로 꽉 채워 그린다 */
-  .video-box:fullscreen,
-  .video-box:-webkit-full-screen {
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    max-height: none;
-    aspect-ratio: auto;
-    border-radius: 0;
-    background: #000;
-  }
-
-  .video-box:fullscreen video,
-  .video-box:-webkit-full-screen video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  /* 전체화면 API를 못 쓰는 브라우저용 대체 화면 */
-  .video-box.is-pseudo-full {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 9999;
-    width: 100vw;
-    height: 100vh;
-    aspect-ratio: auto;
-    border-radius: 0;
-    background: #000;
-  }
-
-  .video-box.is-pseudo-full video {
-    height: 100%;
-  }
-
-  .player-actions {
-    display: flex;
-    gap: 8px;
-    padding: 10px 4px 2px;
-    flex-wrap: wrap;
-  }
-
-  .action-btn {
-    flex: 1 1 130px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 1px solid var(--border);
-    background: var(--card-soft);
-    color: var(--text);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s ease, transform 0.1s ease;
-  }
-
-  .action-btn.primary {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    color: var(--accent);
-  }
-
-  .action-btn .ico {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 auto;
-  }
-
-  .action-btn:active {
-    transform: scale(0.98);
-  }
-
-  .toc-card {
-    padding: 18px 16px;
-  }
-
-  .toc-head h2 {
-    margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .toc-head p {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    color: var(--text-sub);
-    word-break: keep-all;
-  }
-
-  .part-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .part-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    text-align: left;
-    border: 1px solid transparent;
-    background: var(--card-soft);
-    color: var(--text);
-    border-radius: 14px;
-    padding: 12px 13px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-  }
-
-  .part-btn:hover {
-    border-color: var(--accent-border);
-  }
-
-  .part-btn:active {
-    transform: scale(0.99);
-  }
-
-  .part-btn.is-active {
-    background: var(--card-active);
-    border-color: var(--accent-border);
-  }
-
-  .part-tag {
-    flex: 0 0 auto;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--accent);
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    border: 1px solid var(--border);
-  }
-
-  .part-btn.is-active .part-tag {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-
-  .part-title {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-size: 14.5px;
-    font-weight: 700;
-    line-height: 1.38;
-    word-break: keep-all;
-  }
-
-  .part-time {
-    flex: 0 0 auto;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .note-card {
-    margin-top: 16px;
-    padding: 16px 18px;
-    font-size: 14px;
-    color: var(--text-sub);
-    line-height: 1.6;
-    word-break: keep-all;
-  }
-
-  .note-card strong {
-    color: var(--text);
-  }
-
-  .footer {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
+  button.chapter .name{font-size:15px;font-weight:600;line-height:1.4}
+  button.chapter .state{margin-left:auto;flex:0 0 auto;font-size:12px;color:var(--muted)}
+  button.chapter.active{border-color:var(--accent);background:#f6f3ff}
+  button.chapter.active .num{background:var(--accent);color:#fff}
+  button.chapter.done .state{color:var(--blue);font-weight:700}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
 </style>
 </head>
-<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
-  <main class="wrap">
-    <header class="hero">
-      <div class="badge">보험 상담 안내 영상</div>
-      <h1>내 보험, 제대로<br><span class="hl">준비되어 있을까요?</span></h1>
-      <p>올바른 보험의 기준을 처음부터 끝까지 차근차근 설명해 드리는 영상입니다.</p>
-      <div class="duration">전체 약 18분</div>
-    </header>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">보험 상담 영상</span>
+    <h1>내 보험, 제대로 준비되어 있을까요?</h1>
+    <p class="sub">가입 경로보다 보장의 기준, 가입 금액보다 폭넓은 보장.<br>파트별로 차근차근 살펴보세요.</p>
+  </header>
 
-    <div class="grid">
-      <section class="player-col">
-        <div class="card player-card">
-          <div class="video-box" id="videoBox">
-            <video
-              id="player"
-              controls
-              playsinline
-              webkit-playsinline
-              controlsList="nodownload"
-              disablePictureInPicture
-              preload="metadata"
-              poster="poster.jpg"
-              oncontextmenu="return false;"
-            >
-              <source src="video_web.mp4" type="video/mp4">
-              브라우저에서 영상을 지원하지 않습니다.
-            </video>
-          </div>
-          <div class="player-actions">
-            <button type="button" class="action-btn primary" id="btnStart">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              <span>처음부터 보기</span>
-            </button>
-            <button type="button" class="action-btn" id="btnFull">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="btnFullLabel">크게 보기 (전체화면)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="card note-card">
-          <strong>보시면서 궁금한 점이 생기면</strong> 파트 번호나 시간을 알려주세요. 해당 부분만 다시 짚어 드리면서, 지금 가입하신 보험과 비교해 설명해 드릴게요.
-        </div>
-      </section>
-
-      <section class="card toc-card">
-        <div class="toc-head">
-          <h2>파트별로 골라 보기</h2>
-          <p>궁금한 부분만 눌러서 바로 보실 수 있어요. 전체를 한 번 보신 뒤, 헷갈리는 파트만 다시 보셔도 좋습니다.</p>
-        </div>
-        <div class="part-list" id="partList"></div>
-      </section>
+  <main class="player-card">
+    <div class="now">
+      <span class="badge" id="nowBadge">PART 01</span>
+      <span class="title" id="nowTitle">IN/OUT 보험 가입 경로</span>
+      <span class="count" id="nowCount">1 / 9</span>
     </div>
-
-    <footer class="footer">이 영상은 보험 상담 안내를 위해 제공됩니다.</footer>
+    <video id="player" controls playsinline controlsList="nodownload" preload="metadata"
+           oncontextmenu="return false"></video>
+    <p class="hint">영상이 끝나면 다음 파트가 자동으로 이어집니다. 아래 목차에서 원하는 파트만 골라 보셔도 됩니다.</p>
   </main>
 
+  <section class="chapters">
+    <h2>파트 목차</h2>
+    <p>전체 약 18분, 9개 파트로 나뉘어 있습니다.</p>
+    <div class="grid" id="chapterGrid"></div>
+  </section>
+
+  <footer>
+    <p>※ 보장 내용과 지급 기준은 가입 시기·상품·약관에 따라 달라질 수 있습니다.<br>
+    내 보험이 궁금하시면 상담을 통해 정확히 확인해 보세요.</p>
+  </footer>
+</div>
+
 <script>
-(() => {
-  const PARTS = [
-    { id: 'PART 01', title: '보험 가입 경로, IN과 OUT', time: 0, label: '0:00' },
-    { id: 'PART 02', title: '생명보험과 손해보험, 그리고 사망 보장', time: 79, label: '1:19' },
-    { id: 'PART 03', title: '다섯 가지 보장과 후유장해', time: 397, label: '6:37' },
-    { id: 'PART 04', title: '수술비 — 과거 N대 수술 vs 현재 1~5종', time: 466, label: '7:46' },
-    { id: 'PART 05', title: '입원비 — 며칠째부터 받을 수 있을까', time: 572, label: '9:32' },
-    { id: 'PART 06', title: '치료비 — 진단비 중심에서 주요치료비로', time: 608, label: '10:08' },
-    { id: 'PART 07', title: '암 진단비 — 일반암·유사암·소액암·고액암', time: 695, label: '11:35' },
-    { id: 'PART 08', title: '뇌·심장 진단비 — 보장 범위가 넓어지는 순서', time: 772, label: '12:52' },
-    { id: 'PART 09', title: '마무리 — 유지의 중요성', time: 949, label: '15:49' }
+  var PARTS = [
+    { file: "videos/part01.mp4", label: "PART 01", title: "IN/OUT 보험 가입 경로" },
+    { file: "videos/part02.mp4", label: "PART 02", title: "생명보험·손해보험과 사망 보장" },
+    { file: "videos/part03.mp4", label: "PART 03", title: "다섯 가지 보장과 후유장해" },
+    { file: "videos/part04.mp4", label: "PART 04", title: "수술비" },
+    { file: "videos/part05.mp4", label: "PART 05", title: "입원비" },
+    { file: "videos/part06.mp4", label: "PART 06", title: "치료비" },
+    { file: "videos/part07.mp4", label: "PART 07", title: "암 진단비" },
+    { file: "videos/part08.mp4", label: "PART 08", title: "뇌·심장 진단비" },
+    { file: "videos/part09.mp4", label: "PART 09", title: "최종 마무리" }
   ];
 
-  const player = document.getElementById('player');
-  const partList = document.getElementById('partList');
-  const btnStart = document.getElementById('btnStart');
-  const btnFull = document.getElementById('btnFull');
-  const btnFullLabel = document.getElementById('btnFullLabel');
-  let pendingSeek = null;
+  var player = document.getElementById("player");
+  var nowBadge = document.getElementById("nowBadge");
+  var nowTitle = document.getElementById("nowTitle");
+  var nowCount = document.getElementById("nowCount");
+  var grid = document.getElementById("chapterGrid");
+  var buttons = [];
+  var current = 0;
+  var finished = {};
 
-  function renderParts() {
-    PARTS.forEach((p, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'part-btn' + (idx === 0 ? ' is-active' : '');
-      btn.dataset.idx = String(idx);
+  // 다운로드 방지(겉보기 수준): 우클릭 메뉴와 드래그 저장 차단
+  player.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  player.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
-      const tag = document.createElement('span');
-      tag.className = 'part-tag';
-      tag.textContent = p.id;
+  PARTS.forEach(function (part, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chapter";
+    btn.innerHTML =
+      '<span class="num">' + part.label + "</span>" +
+      '<span class="name">' + part.title + "</span>" +
+      '<span class="state"></span>';
+    btn.addEventListener("click", function () { playPart(i, true); });
+    grid.appendChild(btn);
+    buttons.push(btn);
+  });
 
-      const title = document.createElement('span');
-      title.className = 'part-title';
-      title.textContent = p.title;
-
-      const time = document.createElement('span');
-      time.className = 'part-time';
-      time.textContent = p.label;
-
-      btn.appendChild(tag);
-      btn.appendChild(title);
-      btn.appendChild(time);
-      btn.addEventListener('click', () => jumpTo(p.time, idx));
-      partList.appendChild(btn);
+  function render() {
+    var part = PARTS[current];
+    nowBadge.textContent = part.label;
+    nowTitle.textContent = part.title;
+    nowCount.textContent = (current + 1) + " / " + PARTS.length;
+    buttons.forEach(function (btn, i) {
+      btn.classList.toggle("active", i === current);
+      btn.classList.toggle("done", !!finished[i] && i !== current);
+      btn.querySelector(".state").textContent =
+        i === current ? "재생 중" : (finished[i] ? "시청 완료" : "");
     });
+    document.title = part.label + " " + part.title + " | 내 보험, 제대로 준비되어 있을까요?";
   }
 
-  function setActive(idx) {
-    const buttons = partList.querySelectorAll('.part-btn');
-    buttons.forEach((b, i) => {
-      b.classList.toggle('is-active', i === idx);
-    });
-  }
-
-  function applySeekAndPlay(sec) {
-    try {
-      player.currentTime = sec;
-    } catch (_) {}
-    const p = player.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
+  function playPart(i, autoplay) {
+    current = i;
+    player.src = PARTS[i].file;
+    player.load();
+    render();
+    if (autoplay) {
+      var p = player.play();
+      if (p && p.catch) { p.catch(function () { /* 자동재생이 막히면 사용자가 직접 재생 */ }); }
     }
   }
 
-  function jumpTo(sec, idx) {
-    setActive(idx);
-    player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    if (player.readyState >= 1) {
-      applySeekAndPlay(sec);
+  player.addEventListener("ended", function () {
+    finished[current] = true;
+    if (current < PARTS.length - 1) {
+      playPart(current + 1, true);
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
-      pendingSeek = sec;
-      player.load();
-      const p = player.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {});
-      }
-    }
-  }
-
-  player.addEventListener('loadedmetadata', () => {
-    if (pendingSeek !== null) {
-      const sec = pendingSeek;
-      pendingSeek = null;
-      applySeekAndPlay(sec);
+      render();
     }
   });
 
-  player.addEventListener('timeupdate', () => {
-    const t = player.currentTime || 0;
-    let activeIdx = 0;
-    for (let i = 0; i < PARTS.length; i++) {
-      if (t >= PARTS[i].time - 0.5) activeIdx = i;
-    }
-    setActive(activeIdx);
-  });
-
-  btnStart.addEventListener('click', () => jumpTo(0, 0));
-
-  const videoBox = document.getElementById('videoBox');
-
-  function fullscreenElement() {
-    return document.fullscreenElement || document.webkitFullscreenElement || null;
-  }
-
-  function isPseudoFull() {
-    return videoBox.classList.contains('is-pseudo-full');
-  }
-
-  function syncFullButton() {
-    const on = !!fullscreenElement() || isPseudoFull();
-    btnFullLabel.textContent = on ? '전체화면 닫기' : '크게 보기 (전체화면)';
-  }
-
-  function nativeVideoFullscreen() {
-    // 아이폰 사파리처럼 요소 전체화면이 없는 경우: 영상 자체 전체화면
-    try {
-      if (typeof player.webkitEnterFullscreen === 'function') {
-        player.webkitEnterFullscreen();
-        return true;
-      }
-    } catch (_) {}
-    return false;
-  }
-
-  function enterFullscreen() {
-    const req = videoBox.requestFullscreen || videoBox.webkitRequestFullscreen || videoBox.msRequestFullscreen;
-    if (typeof req === 'function') {
-      try {
-        const result = req.call(videoBox);
-        if (result && typeof result.then === 'function') {
-          result.then(syncFullButton).catch(() => {
-            if (!nativeVideoFullscreen()) {
-              videoBox.classList.add('is-pseudo-full');
-              syncFullButton();
-            }
-          });
-        }
-        return;
-      } catch (_) {}
-    }
-    if (!nativeVideoFullscreen()) {
-      videoBox.classList.add('is-pseudo-full');
-      syncFullButton();
-    }
-  }
-
-  function exitFullscreen() {
-    if (isPseudoFull()) {
-      videoBox.classList.remove('is-pseudo-full');
-      syncFullButton();
-      return;
-    }
-    try {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
-      } else if (document.msExitFullscreen) {
-        document.msExitFullscreen();
-      }
-    } catch (_) {}
-    syncFullButton();
-  }
-
-  btnFull.addEventListener('click', () => {
-    if (fullscreenElement() || isPseudoFull() || player.webkitDisplayingFullscreen) {
-      exitFullscreen();
-    } else {
-      enterFullscreen();
-    }
-  });
-
-  ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach((evt) => {
-    document.addEventListener(evt, syncFullButton);
-  });
-
-  ['webkitbeginfullscreen', 'webkitendfullscreen'].forEach((evt) => {
-    player.addEventListener(evt, syncFullButton);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isPseudoFull()) {
-      videoBox.classList.remove('is-pseudo-full');
-      syncFullButton();
-    }
-  });
-
-  // 화면 회전·크기 변경 후에도 영상 비율이 깨지지 않도록 정리
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => { player.style.width = '100%'; }, 150);
-  });
-
-  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((evt) => {
-    document.addEventListener(evt, (e) => e.preventDefault());
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && ['c', 's', 'p', 'u'].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-    }
-  });
-
-  renderParts();
-})();
+  // 첫 파트는 자동재생 없이 준비만 해 둔다 (모바일 정책 + 데이터 절약)
+  playPart(0, false);
 </script>
 </body>
 </html>
