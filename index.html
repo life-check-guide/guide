@@ -232,6 +232,12 @@
     color: var(--accent);
   }
 
+  .action-btn .ico {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+  }
+
   .action-btn:active {
     transform: scale(0.98);
   }
@@ -374,8 +380,14 @@
             </video>
           </div>
           <div class="player-actions">
-            <button type="button" class="action-btn primary" id="btnStart">▶ 처음부터 보기</button>
-            <button type="button" class="action-btn" id="btnFull">⛶ 크게 보기 (전체화면)</button>
+            <button type="button" class="action-btn primary" id="btnStart">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+              <span>처음부터 보기</span>
+            </button>
+            <button type="button" class="action-btn" id="btnFull">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="btnFullLabel">크게 보기 (전체화면)</span>
+            </button>
           </div>
         </div>
 
@@ -414,6 +426,7 @@
   const partList = document.getElementById('partList');
   const btnStart = document.getElementById('btnStart');
   const btnFull = document.getElementById('btnFull');
+  const btnFullLabel = document.getElementById('btnFullLabel');
   let pendingSeek = null;
 
   function renderParts() {
@@ -506,7 +519,7 @@
 
   function syncFullButton() {
     const on = !!fullscreenElement() || isPseudoFull();
-    btnFull.textContent = on ? '✕ 전체화면 닫기' : '⛶ 크게 보기 (전체화면)';
+    btnFullLabel.textContent = on ? '전체화면 닫기' : '크게 보기 (전체화면)';
   }
 
   function nativeVideoFullscreen() {
